@@ -1,0 +1,197 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: #f0f2f5;
+  padding: 20px;
+  color: #333;
+}
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+h1 {
+  text-align: center;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+  border-bottom: 3px solid #1e3a8a;
+  padding-bottom: 10px;
+}
+h2 {
+  color: #1e3a8a;
+  margin: 20px 0 10px;
+  font-size: 1.1em;
+  border-left: 4px solid #1e3a8a;
+  padding-left: 10px;
+}
+.header-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.field { display: flex; flex-direction: column; }
+.field label { font-size: 0.85em; font-weight: 600; margin-bottom: 4px; color: #555; }
+.field input, .field select, .field textarea {
+  padding: 7px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font-size: 0.9em;
+  transition: border 0.2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 2px rgba(30,58,138,0.15);
+}
+.entry-form {
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 15px;
+}
+.entry-row {
+  display: grid;
+  grid-template-columns: 110px 70px repeat(4, 1fr) 1fr;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 10px;
+}
+.time-group {
+  background: #fff;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #e2e8f0;
+}
+.time-group-title {
+  font-size: 0.75em;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 4px;
+  text-align: center;
+}
+.time-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.time-inputs input {
+  padding: 5px;
+  font-size: 0.85em;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  text-align: center;
+}
+.time-inputs label {
+  font-size: 0.7em;
+  color: #64748b;
+  display: block;
+  text-align: center;
+  margin-bottom: 2px;
+}
+.computed-hours {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 10px 0;
+}
+.hour-box {
+  background: #fff;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+}
+.hour-box.offshore { border-left: 4px solid #059669; }
+.hour-box.onshore  { border-left: 4px solid #dc2626; }
+.hour-box-title { font-size: 0.75em; font-weight: 700; color: #555; margin-bottom: 3px; }
+.hour-box-value { font-size: 1.2em; font-weight: 700; color: #1e3a8a; }
+.remark-field { margin-top: 10px; }
+.remark-field textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font-family: inherit;
+  resize: vertical;
+}
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  justify-content: flex-end;
+}
+button {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: all 0.2s;
+}
+.btn-add { background: #059669; color: white; }
+.btn-add:hover { background: #047857; }
+.btn-edit { background: #2563eb; color: white; padding: 5px 10px; font-size: 0.8em; }
+.btn-delete { background: #dc2626; color: white; padding: 5px 10px; font-size: 0.8em; }
+.btn-finish { background: #1e3a8a; color: white; }
+.btn-finish:hover { background: #1e40af; }
+.btn-export { background: #047857; color: white; }
+.btn-export:hover { background: #065f46; }
+.btn-edit:hover, .btn-delete:hover { opacity: 0.85; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 0.85em;
+}
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 6px 8px;
+  text-align: center;
+}
+th { background: #1e3a8a; color: white; font-weight: 600; }
+tr:nth-child(even) td { background: #f8fafc; }
+.totals-row td { background: #fef3c7 !important; font-weight: 700; color: #1e3a8a; }
+.empty-msg { text-align: center; padding: 20px; color: #94a3b8; font-style: italic; }
+.day-display {
+  background: #dbeafe;
+  color: #1e3a8a;
+  padding: 7px 9px;
+  border-radius: 5px;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid #93c5fd;
+}
+.section-title {
+  font-size: 0.75em;
+  font-weight: 700;
+  color: #1e3a8a;
+  text-align: center;
+  margin-bottom: 4px;
+}
+.offshore-header { background: #d1fae5 !important; color: #065f46 !important; }
+.onshore-header  { background: #fee2e2 !important; color: #991b1b !important; }
+
+/* Novos estilos para feriados */
+.holiday-info {
+  margin: 8px 0;
+  padding: 8px 12px;
+  background: #fef3c7;
+  border-left: 4px solid #f59e0b;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: #92400e;
+  font-weight: 600;
+  display: none;
+}
+.holiday-info.active { display: block; }
+.override-label {
+  display: block;
+  margin: 8px 0;
+  font-size: 0.85em;
+  color: #555;
+  cursor: pointer;
+}
+.override-label input { margin-right: 6px; }

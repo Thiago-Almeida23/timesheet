@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Timesheet</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
+</head>
+<body>
+<div class="container">
+  <h1>📋 Sistema de Timesheet</h1>
+
+  <h2>Dados do Projeto</h2>
+  <div class="header-grid">
+    <div class="field"><label>Timesheet Number</label><input type="text" id="tsNumber"></div>
+    <div class="field"><label>OS</label><input type="text" id="os"></div>
+    <div class="field"><label>Customer</label><input type="text" id="customer"></div>
+    <div class="field"><label>Installation</label><input type="text" id="installation"></div>
+    <div class="field"><label>Location</label><input type="text" id="location"></div>
+    <div class="field"><label>Name</label><input type="text" id="name"></div>
+    <div class="field"><label>Embark (dd/mm/aaaa)</label><input type="text" id="embark" placeholder="dd/mm/aaaa" maxlength="10"></div>
+    <div class="field"><label>Disembark (dd/mm/aaaa)</label><input type="text" id="disembark" placeholder="dd/mm/aaaa" maxlength="10"></div>
+  </div>
+
+  <h2>Registro de Atividades</h2>
+  <div class="entry-form">
+    <div class="entry-row">
+      <div class="field">
+        <label>Date</label>
+        <input type="text" id="inDate" placeholder="dd/mm/aaaa" maxlength="10">
+      </div>
+      <div class="field">
+        <label>Day</label>
+        <div class="day-display" id="inDay">--</div>
+      </div>
+
+      <div class="time-group">
+        <div class="time-group-title">Working Time</div>
+        <div class="time-inputs">
+          <div><label>From</label><input type="time" id="workFrom"></div>
+          <div><label>To</label><input type="time" id="workTo"></div>
+        </div>
+      </div>
+
+      <div class="time-group">
+        <div class="time-group-title">Meal Time</div>
+        <div class="time-inputs">
+          <div><label>From</label><input type="time" id="mealFrom"></div>
+          <div><label>To</label><input type="time" id="mealTo"></div>
+        </div>
+      </div>
+
+      <div class="time-group">
+        <div class="time-group-title">Travelling Time</div>
+        <div class="time-inputs">
+          <div><label>From</label><input type="time" id="travFrom"></div>
+          <div><label>To</label><input type="time" id="travTo"></div>
+        </div>
+      </div>
+
+      <div class="time-group">
+        <div class="time-group-title">Waiting Time</div>
+        <div class="time-inputs">
+          <div><label>From</label><input type="time" id="waitFrom"></div>
+          <div><label>To</label><input type="time" id="waitTo"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="holiday-info" id="holidayInfo"></div>
+
+    <label class="override-label">
+      <input type="checkbox" id="holidayOverride">
+      Marcar esta data como feriado (override manual — útil para feriados municipais de outras cidades)
+    </label>
+
+    <div class="section-title" style="margin-top:10px;">Horas Computadas (preview)</div>
+    <div class="computed-hours">
+      <div class="hour-box offshore"><div class="hour-box-title">Offshore Normal</div><div class="hour-box-value" id="prevOffNormal">0.0</div></div>
+      <div class="hour-box offshore"><div class="hour-box-title">Offshore 100%</div><div class="hour-box-value" id="prevOff100">0.0</div></div>
+      <div class="hour-box onshore"><div class="hour-box-title">Onshore Normal</div><div class="hour-box-value" id="prevOnNormal">0.0</div></div>
+      <div class="hour-box onshore"><div class="hour-box-title">Onshore 50%</div><div class="hour-box-value" id="prevOn50">0.0</div></div>
+      <div class="hour-box onshore"><div class="hour-box-title">Onshore 100%</div><div class="hour-box-value" id="prevOn100">0.0</div></div>
+    </div>
+
+    <div class="remark-field">
+      <label style="font-size:0.85em;font-weight:600;color:#555;">Remark</label>
+      <textarea id="inRemark" placeholder="Descreva a ação realizada..."></textarea>
+    </div>
+
+    <div class="buttons">
+      <button class="btn-add" onclick="addEntry()">➕ Incluir</button>
+    </div>
+  </div>
+
+  <h2>Planilha de Atividades</h2>
+  <div style="overflow-x:auto;">
+    <table id="entriesTable">
+      <thead>
+        <tr>
+          <th rowspan="2">Date</th><th rowspan="2">Day</th>
+          <th colspan="2">Working</th><th colspan="2">Meal</th>
+          <th colspan="2">Travelling</th><th colspan="2">Waiting</th>
+          <th colspan="2" class="offshore-header">Offshore</th>
+          <th colspan="3" class="onshore-header">Onshore/Onboard</th>
+          <th rowspan="2">Remark</th><th rowspan="2">Ações</th>
+        </tr>
+        <tr>
+          <th>From</th><th>To</th><th>From</th><th>To</th>
+          <th>From</th><th>To</th><th>From</th><th>To</th>
+          <th class="offshore-header">Normal</th><th class="offshore-header">100%</th>
+          <th class="onshore-header">Normal</th><th class="onshore-header">50%</th><th class="onshore-header">100%</th>
+        </tr>
+      </thead>
+      <tbody id="entriesBody">
+        <tr><td colspan="17" class="empty-msg">Nenhum registro incluído ainda.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="buttons">
+    <button class="btn-finish" onclick="finishReport()">📄 Finalizar Relatório</button>
+    <button class="btn-export" id="btnExport" onclick="exportExcel()" style="display:none;">📊 Exportar Excel</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
