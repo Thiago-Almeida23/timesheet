@@ -41,6 +41,7 @@ h2 {
   border-radius: 5px;
   font-size: 0.9em;
   transition: border 0.2s;
+  background: #fff;
 }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none;
@@ -56,7 +57,7 @@ h2 {
 }
 .entry-row {
   display: grid;
-  grid-template-columns: 110px 70px repeat(4, 1fr) 1fr;
+  grid-template-columns: 110px 70px 140px repeat(4, 1fr) 1fr;
   gap: 8px;
   align-items: end;
   margin-bottom: 10px;
@@ -139,6 +140,8 @@ button {
 .btn-finish:hover { background: #1e40af; }
 .btn-export { background: #047857; color: white; }
 .btn-export:hover { background: #065f46; }
+.btn-clear { background: #dc2626; color: white; }
+.btn-clear:hover { background: #b91c1c; }
 .btn-edit:hover, .btn-delete:hover { opacity: 0.85; }
 table {
   width: 100%;
@@ -174,7 +177,6 @@ tr:nth-child(even) td { background: #f8fafc; }
 .offshore-header { background: #d1fae5 !important; color: #065f46 !important; }
 .onshore-header  { background: #fee2e2 !important; color: #991b1b !important; }
 
-/* Novos estilos para feriados */
 .holiday-info {
   margin: 8px 0;
   padding: 8px 12px;

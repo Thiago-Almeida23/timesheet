@@ -33,6 +33,13 @@
         <label>Day</label>
         <div class="day-display" id="inDay">--</div>
       </div>
+      <div class="field">
+        <label>Service Type</label>
+        <select id="workType">
+          <option value="Onshore/Onboard">Onshore/Onboard</option>
+          <option value="Offshore">Offshore</option>
+        </select>
+      </div>
 
       <div class="time-group">
         <div class="time-group-title">Working Time</div>
@@ -68,10 +75,9 @@
     </div>
 
     <div class="holiday-info" id="holidayInfo"></div>
-
     <label class="override-label">
       <input type="checkbox" id="holidayOverride">
-      Marcar esta data como feriado (override manual — útil para feriados municipais de outras cidades)
+      Marcar esta data como feriado (override manual)
     </label>
 
     <div class="section-title" style="margin-top:10px;">Horas Computadas (preview)</div>
@@ -98,7 +104,7 @@
     <table id="entriesTable">
       <thead>
         <tr>
-          <th rowspan="2">Date</th><th rowspan="2">Day</th>
+          <th rowspan="2">Date</th><th rowspan="2">Day</th><th rowspan="2">Type</th>
           <th colspan="2">Working</th><th colspan="2">Meal</th>
           <th colspan="2">Travelling</th><th colspan="2">Waiting</th>
           <th colspan="2" class="offshore-header">Offshore</th>
@@ -113,7 +119,7 @@
         </tr>
       </thead>
       <tbody id="entriesBody">
-        <tr><td colspan="17" class="empty-msg">Nenhum registro incluído ainda.</td></tr>
+        <tr><td colspan="18" class="empty-msg">Nenhum registro incluído ainda.</td></tr>
       </tbody>
     </table>
   </div>
@@ -121,6 +127,7 @@
   <div class="buttons">
     <button class="btn-finish" onclick="finishReport()">📄 Finalizar Relatório</button>
     <button class="btn-export" id="btnExport" onclick="exportExcel()" style="display:none;">📊 Exportar Excel</button>
+    <button class="btn-clear" onclick="clearAllData()">🗑️ Novo Preenchimento</button>
   </div>
 </div>
 
